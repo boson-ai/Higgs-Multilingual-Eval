@@ -1,2 +1,139 @@
 # Higgs-Multilingual-Eval
-Higgs-Multilingual: evaluation toolkit for 110 language TTS voice-cloning benchmark
+
+<div align="left" style="display: flex; justify-content: flex-start; margin-top: 10px;"> <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"> <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-ffc107" style="margin-right: 5px;"> </a> </div>
+
+A TTS benchmark for multilingual zero-shot voice cloning, spanning **110 languages**
+with 100 samples each. Every sample pairs a reference audio clip (with its
+transcript) and a distinct target text: a TTS model must synthesize the target
+text in the reference speaker's voice. This repo contains the evaluation
+pipeline — data download and scoring; the dataset itself, including the full
+language list, schema, and data sources, lives on
+[HuggingFace](https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval).
+
+Generated audio is scored on two axes:
+
+- **WER / CER** — intelligibility and text fidelity, via
+  [Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr)
+  (`omniASR_LLM_7B_v2`) transcription of the generated audio.
+- **Speaker similarity** — voice-cloning quality, via WavLM-Large
+  speaker-verification embeddings
+  ([UniSpeech](https://github.com/microsoft/UniSpeech/tree/main/downstreams/speaker_verification)).
+
+## Quickstart
+
+Requires Python 3.10 or 3.11 and a CUDA GPU. See [AGENTS.md](AGENTS.md) for the
+same workflow written as step-by-step instructions for coding agents.
+
+**1. Set up the environment**
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
+```
+
+**2. Download the benchmark data** (~6.6 GB)
+
+```bash
+python prepare_inputs.py                 # all languages, or --langs cy th ...
+```
+
+This writes `data/<lang>.jsonl` (100 samples per language) and the reference
+audio to `data/<lang>/waveform/`.
+
+**3. Generate audio with your TTS model**
+
+For each row of `data/<lang>.jsonl`, synthesize `text_to_synthesize` in the
+voice of `prompt_audio_path` (transcript: `prompt_text`) and save it as
+`outputs/<lang>/<id>.wav`. Any sample rate works; the scorer resamples
+internally. 
+
+**4. Download the speaker-similarity checkpoint** (~1.3 GB)
+
+```bash
+wget https://huggingface.co/hidoba/wavlm_large_finetune/resolve/main/wavlm_large_finetune.pth
+# sha256: 51f07e3b94d9e0262a6a675ef5a087be3dd09e8c62e9d886827f44f82fe7f94b
+```
+
+Set `paths.wavlm_finetune_path` in `config.yaml` to this file. The pretrained
+WavLM-Large backbone is auto-downloaded by s3prl on first use.
+
+**5. Score**
+
+```bash
+python score.py                          # or --langs cy th ..., --no-sim
+```
+
+The transcriber (~31 GB) downloads on first use. Results land in `results/`:
+`per_sample.jsonl`, `per_language.csv`, and `summary.json` (macro-averaged
+WER %, CER %, and speaker similarity).
+
+## Methodology
+
+**Transcription.** Generated audio is transcribed with Omnilingual ASR's
+`omniASR_LLM_7B_v2`, prompted with the sample's language. Audio is converted to
+16 kHz mono and truncated to the model's 39.5 s limit before transcription.
+
+**Text normalization.** Before comparison, both the target text and the
+transcript are normalized with Omnilingual ASR's per-language scheme
+(lower-casing, punctuation/diacritic handling, script-specific character
+mappings), extended with benchmark-specific entries in
+`utils/omnilingual/norm_config_module.py`.
+
+**WER** is computed at the word level, except for eight languages scored at the
+character level (`am ja km ko my th yue zh`): most are written without spaces
+between words, and Korean and Amharic space words inconsistently, so word-level
+alignment is unreliable.
+
+**CER** is segmentation-invariant: all whitespace is stripped before alignment,
+so it measures character fidelity independent of word segmentation in every
+language.
+
+**No digits in target texts.** Spoken digits are not consistently transcribed
+as numerals or as words, especially in low-resource languages, and
+normalization tools like num2words do not support most of these languages. We
+therefore use a digit-free setup: all target texts contain no digits.
+
+**Two-tier reporting.** WER/CER is only as trustworthy as the ASR itself, so
+we split languages into two tiers by the ASR's WER on the reference audios.
+In Tier 1 languages WER/CER is a dependable intelligibility signal; in Tier 2
+it still supports relative comparisons between TTS models, but not absolute
+readings. Summary results are reported per tier.
+
+<!-- TODO: tiers — add utils/tiers.json, state the exact Tier 1 criterion and
+     language counts once reference scores are recomputed under the per-sample
+     (macro) convention. -->
+
+<!-- TODO: reference scores table (Higgs vs. baselines) once available. -->
+
+## Repository layout
+
+```
+prepare_inputs.py    # downloads the dataset from HuggingFace into data/
+score.py             # transcribes outputs/, computes WER/CER/similarity into results/
+config.yaml          # paths and ASR settings (edit wavlm_finetune_path)
+utils/wer.py         # WER/CER metrics + text normalization
+utils/omni_asr.py    # Omnilingual ASR wrapper
+utils/speaker_sim.py # WavLM speaker-similarity model
+utils/omnilingual/   # per-language normalization config
+AGENTS.md            # the evaluation workflow, written for coding agents
+```
+
+## Acknowledgements
+
+- Portions of `utils/` (text normalization and metric plumbing) are derived from
+  [facebookresearch/omnilingual-asr](https://github.com/facebookresearch/omnilingual-asr),
+  © Meta Platforms, Inc., licensed under Apache-2.0. Transcription uses their
+  `omniASR_LLM_7B_v2` model.
+- Speaker similarity uses the WavLM-Large speaker-verification model from
+  [microsoft/UniSpeech](https://github.com/microsoft/UniSpeech), via
+  [s3prl](https://github.com/s3prl/s3prl).
+- The benchmark data is drawn from 13 public speech corpora; see the
+  [dataset card](https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval)
+  for the full source and license table.
+
+## License
+
+The code in this repository is released under [Apache-2.0](LICENSE). The
+dataset is released separately under CC-BY-SA-4.0 (see the
+[dataset card](https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval)).
