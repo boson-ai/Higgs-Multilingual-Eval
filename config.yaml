@@ -1,0 +1,23 @@
+# Higgs-Multilingual-Eval configuration.
+# Copy or edit the placeholder paths below to point at your local copies.
+
+paths:
+  # Speaker-similarity weights (see README for download links):
+  # UniSpeech WavLM-Large speaker-verification finetune — REQUIRED for speaker sim.
+  wavlm_finetune_path: /your/path/wavlm_large_finetune.pth
+  # Pretrained WavLM-Large s3prl checkpoint — OPTIONAL: leave null to let s3prl
+  # download it automatically on first use.
+  wavlm_large_path: null
+
+  # Benchmark data materialized by prepare_inputs.py.
+  data_dir: data
+  # Your generated audio, one wav per sample: <outputs_dir>/<lang>/<id>.wav
+  outputs_dir: outputs
+  # Where score.py writes per-sample, per-language, and summary results.
+  results_dir: results
+
+asr:
+  # The benchmark transcriber. Weights are fetched on first use (~31 GB).
+  model_card: omniASR_LLM_7B_v2
+  device: cuda
+  batch_size: 8

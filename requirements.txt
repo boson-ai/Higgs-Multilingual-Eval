@@ -1,0 +1,21 @@
+# Python 3.10 or 3.11 (omnilingual-asr 0.2.0's metadata excludes Python >= 3.12.1).
+#
+# Install torch matching your CUDA first, e.g.:
+#   pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements.txt
+
+# Transcriber (pulls in fairseq2 0.6)
+omnilingual-asr==0.2.0
+
+# Metrics — pinned: these affect WER/CER values, and results must be comparable
+jiwer==4.0.0
+unidecode==1.4.0
+
+# Audio I/O
+soundfile
+
+# Speaker similarity (WavLM)
+s3prl
+
+# Dataset access (bosonai/Higgs-Multilingual-Eval on HuggingFace)
+datasets

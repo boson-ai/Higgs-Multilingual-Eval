@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+
+# Boson-internal config with real paths — never commit
+config_boson.yaml
+
+# Benchmark data, generated audio, and results
+data/
+outputs/
+results/
