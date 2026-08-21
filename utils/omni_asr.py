@@ -8,9 +8,10 @@ transcription.
 import json
 import os
 import tempfile
-import wave
 from pathlib import Path
 from typing import Sequence
+
+import soundfile as sf
 
 # Only audio files shorter than 40 seconds are accepted for inference by Omnilingual ASR.
 _MAX_SEC = 39.5
@@ -25,8 +26,6 @@ def _ensure_16k_mono(path: str, tmp_dir: str) -> str:
     TTS models commonly output 22.05/24/44.1 kHz; resample here so the model
     always receives 16 kHz mono regardless of caller.
     """
-    import soundfile as sf
-
     try:
         info = sf.info(path)
         if info.samplerate == _TARGET_SR and info.channels == 1:
@@ -65,18 +64,13 @@ def _truncate_if_needed(path: str, tmp_dir: str) -> str:
     """Return ``path`` unchanged, or a <=39.5s truncated copy in ``tmp_dir``."""
 
     try:
-        with wave.open(path, "rb") as r:
-            sr = r.getframerate()
-            n = r.getnframes()
-            if n / sr <= _MAX_SEC:
-                return path
-            max_frames = int(_MAX_SEC * sr)
-            params = r.getparams()
-            frames = r.readframes(max_frames)
+        info = sf.info(path)
+        if info.frames / info.samplerate <= _MAX_SEC:
+            return path
+        data, sr = sf.read(path, frames=int(_MAX_SEC * info.samplerate),
+                           dtype="float32", always_2d=False)
         out = os.path.join(tmp_dir, f"trunc_{abs(hash(path))}.wav")
-        with wave.open(out, "wb") as w:
-            w.setparams(params)
-            w.writeframes(frames)
+        sf.write(out, data, sr, subtype="FLOAT")
         return out
     except Exception:
         return path
@@ -116,9 +110,12 @@ class OmnilingualASR:
         langs = [bcp47] * len(wav_paths) if bcp47 else None
 
         with tempfile.TemporaryDirectory(prefix="omni_asr_trunc_") as tmp_dir:
-            paths = [_ensure_16k_mono(p, tmp_dir) for p in wav_paths]
-            paths = [_truncate_if_needed(p, tmp_dir) for p in paths]
-            n_trunc = sum(1 for a, b in zip(wav_paths, paths) if a != b)
+            paths_16k = [_ensure_16k_mono(p, tmp_dir) for p in wav_paths]
+            paths = [_truncate_if_needed(p, tmp_dir) for p in paths_16k]
+            n_conv = sum(1 for a, b in zip(wav_paths, paths_16k) if a != b)
+            n_trunc = sum(1 for a, b in zip(paths_16k, paths) if a != b)
+            if n_conv:
+                print(f"Converted {n_conv}/{len(wav_paths)} clips to 16 kHz mono for OmniASR")
             if n_trunc:
                 print(f"Truncated {n_trunc}/{len(wav_paths)} clips to <= {_MAX_SEC}s for OmniASR")
             out = self.pipeline.transcribe(paths, lang=langs, batch_size=self.batch_size)

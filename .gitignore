@@ -8,3 +8,6 @@ config_boson.yaml
 data/
 outputs/
 results/
+
+slurm_logs/
+run_score.slurm

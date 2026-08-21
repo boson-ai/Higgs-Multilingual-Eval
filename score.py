@@ -94,6 +94,44 @@ def macro(rows: list[dict], key: str) -> float | None:
     return sum(vals) / len(vals) if vals else None
 
 
+def build_summary(per_language: list[dict], tiers: dict[str, int]) -> dict:
+    groups = {"All": per_language}
+    if tiers:
+        groups = {
+            "Tier 1": [r for r in per_language if r["tier"] == 1],
+            "Tier 2": [r for r in per_language if r["tier"] == 2],
+            "All": per_language,
+        }
+    return {
+        name: {
+            "n_langs": len(rows_),
+            "wer": macro(rows_, "wer"),
+            "cer": macro(rows_, "cer"),
+            "wer_micro": macro(rows_, "wer_micro"),
+            "cer_micro": macro(rows_, "cer_micro"),
+            "sim": macro(rows_, "sim"),
+        }
+        for name, rows_ in groups.items() if rows_
+    }
+
+
+def write_results(results_dir: Path, per_sample: list[dict],
+                  per_language: list[dict], summary: dict) -> None:
+    """(Re)write all three results files; called after every language."""
+    with open(results_dir / "per_sample.jsonl", "w") as f:
+        for rec in per_sample:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    with open(results_dir / "per_language.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["language", "n", "wer", "cer",
+                                          "wer_micro", "cer_micro", "sim", "tier"])
+        w.writeheader()
+        w.writerows(per_language)
+
+    with open(results_dir / "summary.json", "w") as f:
+        json.dump(summary, f, indent=2)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -142,6 +180,7 @@ def main() -> None:
     results_dir.mkdir(parents=True, exist_ok=True)
     per_sample: list[dict] = []
     per_language: list[dict] = []
+    summary: dict = {}
 
     for lang in langs:
         rows = load_rows(data_dir, lang)
@@ -187,40 +226,11 @@ def main() -> None:
             "tier": tiers.get(lang),
         }
         per_language.append(lang_row)
+        summary = build_summary(per_language, tiers)
+        write_results(results_dir, per_sample, per_language, summary)
         sim_str = f"{lang_row['sim']:.4f}" if lang_row["sim"] is not None else "-"
         print(f"[{lang}] n={lang_row['n']} WER={lang_row['wer']:.2f}% "
               f"CER={lang_row['cer']:.2f}% SIM={sim_str}")
-
-    with open(results_dir / "per_sample.jsonl", "w") as f:
-        for rec in per_sample:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-
-    with open(results_dir / "per_language.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["language", "n", "wer", "cer",
-                                          "wer_micro", "cer_micro", "sim", "tier"])
-        w.writeheader()
-        w.writerows(per_language)
-
-    groups = {"All": per_language}
-    if tiers:
-        groups = {
-            "Tier 1": [r for r in per_language if r["tier"] == 1],
-            "Tier 2": [r for r in per_language if r["tier"] == 2],
-            "All": per_language,
-        }
-    summary = {
-        name: {
-            "n_langs": len(rows_),
-            "wer": macro(rows_, "wer"),
-            "cer": macro(rows_, "cer"),
-            "wer_micro": macro(rows_, "wer_micro"),
-            "cer_micro": macro(rows_, "cer_micro"),
-            "sim": macro(rows_, "sim"),
-        }
-        for name, rows_ in groups.items() if rows_
-    }
-    with open(results_dir / "summary.json", "w") as f:
-        json.dump(summary, f, indent=2)
 
     print(f"\n{'':8s}{'langs':>6s}{'WER%':>8s}{'CER%':>8s}{'SIM':>8s}")
     for name, s in summary.items():
