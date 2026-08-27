@@ -121,8 +121,9 @@ Outputs, written to `results/`:
 - `per_language.csv` — per-language WER %, CER % (mean of per-sample rates),
   mean similarity (plus `wer_micro`/`cer_micro`, corpus-level `Σ edits / Σ
   ref_len` reference columns)
-- `summary.json` — macro-averages across languages (split by tier when
-  `utils/tiers.json` is present)
+- `summary.json` — macro-averages across languages, split into tiers derived
+  from the reference-audio ASR scores (`utils/reference_scores.json`; the
+  Tier 1 threshold is defined in `score.py`)
 - `transcripts/<lang>.jsonl` — ASR cache; reused on re-runs, `--overwrite`
   forces re-transcription. Delete or re-run with `--overwrite` if you regenerate
   audio for a language you already scored.

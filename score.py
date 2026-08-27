@@ -24,7 +24,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from utils.wer import calculate_cer, calculate_wer  # noqa: E402
 
-TIERS_PATH = Path(__file__).resolve().parent / "utils" / "tiers.json"
+REF_SCORES_PATH = Path(__file__).resolve().parent / "utils" / "reference_scores.json"
+
+# Tier 1 = languages where the ASR transcriber is reliable on the reference
+# audio itself (macro WER <= this threshold, in %); Tier 2 = the rest.
+TIER1_MAX_REF_WER = 7.0
 
 
 def load_config(path: str) -> dict:
@@ -82,11 +86,18 @@ def get_transcripts(lang: str, rows: list[dict], transcripts_dir: Path,
     return transcripts
 
 
-def load_tiers() -> dict[str, int]:
-    if TIERS_PATH.exists():
-        with open(TIERS_PATH) as f:
-            return json.load(f)
+def load_reference_scores() -> dict[str, dict]:
+    """Per-language reference-audio ASR scores ({lang: {"wer": %, "cer": %}})."""
+    if REF_SCORES_PATH.exists():
+        with open(REF_SCORES_PATH) as f:
+            return json.load(f)["scores"]
     return {}
+
+
+def load_tiers() -> dict[str, int]:
+    """Tiers derived from reference-audio WER (see TIER1_MAX_REF_WER)."""
+    return {lang: (1 if s["wer"] <= TIER1_MAX_REF_WER else 2)
+            for lang, s in load_reference_scores().items()}
 
 
 def macro(rows: list[dict], key: str) -> float | None:
@@ -110,6 +121,10 @@ def build_summary(per_language: list[dict], tiers: dict[str, int]) -> dict:
             "wer_micro": macro(rows_, "wer_micro"),
             "cer_micro": macro(rows_, "cer_micro"),
             "sim": macro(rows_, "sim"),
+            # Reference-audio ASR scores over the same language group, for
+            # reporting alongside the TTS scores (transcriber contribution).
+            "ref_wer": macro(rows_, "ref_wer"),
+            "ref_cer": macro(rows_, "ref_cer"),
         }
         for name, rows_ in groups.items() if rows_
     }
@@ -124,7 +139,8 @@ def write_results(results_dir: Path, per_sample: list[dict],
 
     with open(results_dir / "per_language.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["language", "n", "wer", "cer",
-                                          "wer_micro", "cer_micro", "sim", "tier"])
+                                          "wer_micro", "cer_micro", "sim",
+                                          "ref_wer", "ref_cer", "tier"])
         w.writeheader()
         w.writerows(per_language)
 
@@ -176,6 +192,7 @@ def main() -> None:
             wavlm_large_ckpt=cfg["paths"].get("wavlm_large_path"),
             device=cfg["asr"]["device"])
 
+    ref_scores = load_reference_scores()
     tiers = load_tiers()
     results_dir.mkdir(parents=True, exist_ok=True)
     per_sample: list[dict] = []
@@ -216,13 +233,15 @@ def main() -> None:
         lang_row = {
             "language": lang,
             "n": len(rows),
-            # Headline metrics: mean of per-sample rates (unclipped).
+            # Headline metrics: mean of per-sample rates.
             "wer": sum(sample_wers) / len(sample_wers),
             "cer": sum(sample_cers) / len(sample_cers),
             # For reference: corpus-level (micro) within the language.
             "wer_micro": 100.0 * wer_e / max(1, wer_n),
             "cer_micro": 100.0 * cer_e / max(1, cer_n),
             "sim": sum(sims) / len(sims) if sims else None,
+            "ref_wer": ref_scores.get(lang, {}).get("wer"),
+            "ref_cer": ref_scores.get(lang, {}).get("cer"),
             "tier": tiers.get(lang),
         }
         per_language.append(lang_row)

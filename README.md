@@ -95,14 +95,12 @@ normalization tools like num2words do not support most of these languages. We
 therefore use a digit-free setup: all target texts contain no digits.
 
 **Two-tier reporting.** WER/CER is only as trustworthy as the ASR itself, so
-we split languages into two tiers by the ASR's WER on the reference audios.
-In Tier 1 languages WER/CER is a dependable intelligibility signal; in Tier 2
-it still supports relative comparisons between TTS models, but not absolute
-readings. Summary results are reported per tier.
-
-<!-- TODO: tiers — add utils/tiers.json, state the exact Tier 1 criterion and
-     language counts once reference scores are recomputed under the per-sample
-     (macro) convention. -->
+we split languages into two tiers by the ASR's WER on the reference audios:
+Tier 1 covers the languages where the ASR — and hence WER/CER — is most
+reliable. Summary results are reported per tier. The per-language
+reference-audio WER/CER ships with the repo (`utils/reference_scores.json`)
+and is reported alongside the TTS scores in `results/` (`ref_wer`/`ref_cer`
+columns); the tier assignment is defined in `score.py`.
 
 <!-- TODO: reference scores table (Higgs vs. baselines) once available. -->
 
