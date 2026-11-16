@@ -1,6 +1,14 @@
 # Higgs-Multilingual-Eval
 
-<div align="left" style="display: flex; justify-content: flex-start; margin-top: 10px;"> <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"> <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-ffc107" style="margin-right: 5px;"> </a> </div>
+<p align="center">
+  <img src="assets/banner.png" alt="Higgs-Multilingual: zero-shot voice cloning, tested in 110 languages with native-speaker reference clips" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e?logo=huggingface&logoColor=ffd21e" alt="Dataset on Hugging Face"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache--2.0-blue" alt="Code license: Apache-2.0"></a>
+  <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"><img src="https://img.shields.io/badge/Data-CC--BY--SA--4.0-lightgrey" alt="Data license: CC-BY-SA-4.0"></a>
+</p>
 
 A TTS benchmark for multilingual zero-shot voice cloning, spanning **110 languages**
 with 100 samples each. Every sample pairs a reference audio clip (with its
