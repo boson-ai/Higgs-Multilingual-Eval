@@ -88,14 +88,12 @@ transcript are normalized with Omnilingual ASR's per-language scheme
 mappings), extended with benchmark-specific entries in
 `utils/omnilingual/norm_config_module.py`.
 
-**WER** is computed at the word level, except for eight languages scored at the
-character level (`am ja km ko my th yue zh`): most are written without spaces
-between words, and Korean and Amharic space words inconsistently, so word-level
-alignment is unreliable.
-
-**CER** is segmentation-invariant: all whitespace is stripped before alignment,
-so it measures character fidelity independent of word segmentation in every
-language.
+**WER/CER** is computed at the word level, except for eight languages scored
+at the character level (`am ja km ko my th yue zh`): most are written without
+spaces between words, and Korean and Amharic space words inconsistently, so
+word-level alignment is unreliable. We cap each sample's WER/CER at 100% so
+clips that run on far past the target text count as one complete failure
+rather than dominating its language's average.
 
 **No digits in target texts.** Spoken digits are not consistently transcribed
 as numerals or as words, especially in low-resource languages, and
@@ -103,12 +101,12 @@ normalization tools like num2words do not support most of these languages. We
 therefore use a digit-free setup: all target texts contain no digits.
 
 **Two-tier reporting.** WER/CER is only as trustworthy as the ASR itself, so
-we split languages into two tiers by the ASR's WER on the reference audios:
-Tier 1 covers the languages where the ASR — and hence WER/CER — is most
-reliable. Summary results are reported per tier. The per-language
-reference-audio WER/CER ships with the repo (`utils/reference_scores.json`)
-and is reported alongside the TTS scores in `results/` (`ref_wer`/`ref_cer`
-columns); the tier assignment is defined in `score.py`.
+we split languages into two tiers by how well the ASR transcribes the
+benchmark's own reference audio. Tier 1 is the 73 languages whose
+reference-audio WER/CER is at most 5%; Tier 2 is the remaining 37. Summary
+results are reported overall and per tier. The per-language reference-audio
+WER/CER ships with the repo (`utils/reference_scores.json`) and is reported
+alongside the TTS scores in `results/` (`ref_wer`/`ref_cer` columns).
 
 <!-- TODO: reference scores table (Higgs vs. baselines) once available. -->
 
