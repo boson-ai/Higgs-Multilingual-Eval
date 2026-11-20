@@ -28,7 +28,11 @@ REF_SCORES_PATH = Path(__file__).resolve().parent / "utils" / "reference_scores.
 
 # Tier 1 = languages where the ASR transcriber is reliable on the reference
 # audio itself (macro WER <= this threshold, in %); Tier 2 = the rest.
-TIER1_MAX_REF_WER = 7.0
+TIER1_MAX_REF_WER = 5.0
+
+# Headline metric (wer_c100): each sample's WER/CER is capped at this value (%)
+# before averaging, so one runaway clip can't dominate its language's mean.
+SAMPLE_WER_CAP = 100.0
 
 
 def load_config(path: str) -> dict:
@@ -105,6 +109,31 @@ def macro(rows: list[dict], key: str) -> float | None:
     return sum(vals) / len(vals) if vals else None
 
 
+def language_row(lang: str, samples: list[dict], ref_scores: dict[str, dict],
+                 tiers: dict[str, int]) -> dict:
+    """Aggregate one language's per-sample records (per_sample.jsonl format)."""
+    n = len(samples)
+    sims = [s["sim"] for s in samples if s.get("sim") is not None]
+    return {
+        "language": lang,
+        "n": n,
+        # Headline: mean of per-sample WER/CER, each capped at SAMPLE_WER_CAP.
+        "wer_c100": sum(min(s["wer"], SAMPLE_WER_CAP) for s in samples) / n,
+        # Uncapped means of per-sample rates.
+        "wer": sum(s["wer"] for s in samples) / n,
+        "cer": sum(s["cer"] for s in samples) / n,
+        # For reference: corpus-level (micro) within the language.
+        "wer_micro": 100.0 * sum(s["wer_edits"] for s in samples)
+                     / max(1, sum(s["wer_ref_len"] for s in samples)),
+        "cer_micro": 100.0 * sum(s["cer_edits"] for s in samples)
+                     / max(1, sum(s["cer_ref_len"] for s in samples)),
+        "sim": sum(sims) / len(sims) if sims else None,
+        "ref_wer": ref_scores.get(lang, {}).get("wer"),
+        "ref_cer": ref_scores.get(lang, {}).get("cer"),
+        "tier": tiers.get(lang),
+    }
+
+
 def build_summary(per_language: list[dict], tiers: dict[str, int]) -> dict:
     groups = {"All": per_language}
     if tiers:
@@ -116,6 +145,7 @@ def build_summary(per_language: list[dict], tiers: dict[str, int]) -> dict:
     return {
         name: {
             "n_langs": len(rows_),
+            "wer_c100": macro(rows_, "wer_c100"),
             "wer": macro(rows_, "wer"),
             "cer": macro(rows_, "cer"),
             "wer_micro": macro(rows_, "wer_micro"),
@@ -138,7 +168,7 @@ def write_results(results_dir: Path, per_sample: list[dict],
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     with open(results_dir / "per_language.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["language", "n", "wer", "cer",
+        w = csv.DictWriter(f, fieldnames=["language", "n", "wer_c100", "wer", "cer",
                                           "wer_micro", "cer_micro", "sim",
                                           "ref_wer", "ref_cer", "tier"])
         w.writeheader()
@@ -205,56 +235,37 @@ def main() -> None:
         transcripts = get_transcripts(lang, rows, results_dir / "transcripts",
                                       asr, args.overwrite)
 
-        wer_e = wer_n = cer_e = cer_n = 0
-        sample_wers: list[float] = []
-        sample_cers: list[float] = []
-        sims: list[float] = []
+        lang_samples: list[dict] = []
         for r in rows:
             hyp = transcripts[r["id"]]
             we, wn = calculate_wer(r["text_to_synthesize"], hyp, lang)
             ce, cn = calculate_cer(r["text_to_synthesize"], hyp, lang)
-            wer_e += we; wer_n += wn; cer_e += ce; cer_n += cn
-            sample_wer = 100.0 * we / max(1, wn)
-            sample_cer = 100.0 * ce / max(1, cn)
-            sample_wers.append(sample_wer)
-            sample_cers.append(sample_cer)
             sim = None
             if sim_model is not None:
                 sim = calculate_similarity(str(data_dir / r["prompt_audio_path"]),
                                            r["output_wav"], sim_model)
-                sims.append(sim)
-            per_sample.append({
+            lang_samples.append({
                 "id": r["id"], "language": lang, "transcript": hyp,
                 "wer_edits": we, "wer_ref_len": wn,
                 "cer_edits": ce, "cer_ref_len": cn,
-                "wer": sample_wer, "cer": sample_cer, "sim": sim,
+                "wer": 100.0 * we / max(1, wn), "cer": 100.0 * ce / max(1, cn),
+                "sim": sim,
             })
+        per_sample.extend(lang_samples)
 
-        lang_row = {
-            "language": lang,
-            "n": len(rows),
-            # Headline metrics: mean of per-sample rates.
-            "wer": sum(sample_wers) / len(sample_wers),
-            "cer": sum(sample_cers) / len(sample_cers),
-            # For reference: corpus-level (micro) within the language.
-            "wer_micro": 100.0 * wer_e / max(1, wer_n),
-            "cer_micro": 100.0 * cer_e / max(1, cer_n),
-            "sim": sum(sims) / len(sims) if sims else None,
-            "ref_wer": ref_scores.get(lang, {}).get("wer"),
-            "ref_cer": ref_scores.get(lang, {}).get("cer"),
-            "tier": tiers.get(lang),
-        }
+        lang_row = language_row(lang, lang_samples, ref_scores, tiers)
         per_language.append(lang_row)
         summary = build_summary(per_language, tiers)
         write_results(results_dir, per_sample, per_language, summary)
         sim_str = f"{lang_row['sim']:.4f}" if lang_row["sim"] is not None else "-"
-        print(f"[{lang}] n={lang_row['n']} WER={lang_row['wer']:.2f}% "
-              f"CER={lang_row['cer']:.2f}% SIM={sim_str}")
+        print(f"[{lang}] n={lang_row['n']} WER≤100={lang_row['wer_c100']:.2f}% "
+              f"WER={lang_row['wer']:.2f}% CER={lang_row['cer']:.2f}% SIM={sim_str}")
 
-    print(f"\n{'':8s}{'langs':>6s}{'WER%':>8s}{'CER%':>8s}{'SIM':>8s}")
+    print(f"\n{'':8s}{'langs':>6s}{'WER≤100%':>10s}{'WER%':>8s}{'CER%':>8s}{'SIM':>8s}")
     for name, s in summary.items():
         sim_str = f"{s['sim']:.4f}" if s["sim"] is not None else "-"
-        print(f"{name:8s}{s['n_langs']:>6d}{s['wer']:>8.2f}{s['cer']:>8.2f}{sim_str:>8s}")
+        print(f"{name:8s}{s['n_langs']:>6d}{s['wer_c100']:>10.2f}{s['wer']:>8.2f}"
+              f"{s['cer']:>8.2f}{sim_str:>8s}")
     print(f"\nResults written to {results_dir}/")
 
 

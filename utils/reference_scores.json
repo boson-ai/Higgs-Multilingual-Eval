@@ -1,5 +1,5 @@
 {
-  "description": "Reference-audio ASR scores: omniASR_LLM_7B_v2 transcripts of the benchmark's reference clips vs their ground-truth texts, scored with this repo's WER/CER (macro: mean of per-sample rates, in %). score.py derives the reporting tiers from these.",
+  "description": "Reference-audio ASR scores: omniASR_LLM_7B_v2 transcripts of the benchmark's reference clips vs their ground-truth texts, scored with this repo's WER/CER: per language, the mean of per-sample rates in %, with each sample's WER/CER capped at 100% as in score.py's headline (wer_c100); no sample's CER exceeds 100%. score.py derives the reporting tiers from wer.",
   "asr_model": "omniASR_LLM_7B_v2",
   "scores": {
     "af": {
@@ -255,7 +255,7 @@
       "cer": 0.0
     },
     "ml": {
-      "wer": 28.8635,
+      "wer": 28.1135,
       "cer": 2.8667
     },
     "mn": {
@@ -279,7 +279,7 @@
       "cer": 0.012
     },
     "ne": {
-      "wer": 19.9679,
+      "wer": 18.4679,
       "cer": 1.5404
     },
     "nl": {
