@@ -1,10 +1,12 @@
 # Higgs-Multilingual-Eval
 
 <p align="center">
-  <img src="assets/banner.png" alt="Higgs-Multilingual: zero-shot voice cloning, tested in 110 languages with native-speaker reference clips" width="100%">
+  <img src="assets/banner.png" alt="Higgs-Multilingual: an open TTS benchmark for zero-shot voice cloning across 110 languages and 8,000+ speakers" width="100%">
 </p>
 
 <p align="center">
+  <!-- TODO: point to the blog post once it is published -->
+  <a href="https://www.boson.ai/blog"><img src="https://img.shields.io/badge/Boson%20AI-Blog%20Post-2e8b3e" alt="Blog post"></a>
   <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e?logo=huggingface&logoColor=ffd21e" alt="Dataset on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache--2.0-blue" alt="Code license: Apache-2.0"></a>
   <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"><img src="https://img.shields.io/badge/Data-CC--BY--SA--4.0-lightgrey" alt="Data license: CC-BY-SA-4.0"></a>
@@ -33,14 +35,14 @@ Generated audio is scored on two axes:
 | # | Model | Langs supported | WER/CER ↓ All | Tier 1 ↓ | Tier 2 ↓ | SIM ↑ |
 |---|---|---|---|---|---|---|
 | 1 | [Higgs TTS 3.1](https://docs.boson.ai/models/higgs-tts/overview) | 110 | **7.94** | **3.93** | **15.86** | 0.732 |
-| 2 | [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | 109 | 9.62 | 4.88 | 18.96 | **0.776** |
+| 2 | [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | 109 | 9.27 | 4.44 | 18.79 | **0.767** |
 | 3 | [Higgs TTS 3](https://docs.boson.ai/models/higgs-tts/overview) | 110 | 10.51 | 5.42 | 20.55 | 0.722 |
 | 4 | [Inworld TTS-2](https://docs.inworld.ai/tts/tts-models) | 87 | 19.09 | 11.84 | 33.40 | 0.598 |
-| 5 | [Fish Drama 3](https://fish.audio/blog/fish-audio-drama-3/) | 76 | 20.36 | 14.07 | 32.78 | 0.679 |
+| 5 | [Fish Drama 3](https://huggingface.co/fishaudio/drama-3) | 76 | 20.36 | 14.07 | 32.78 | 0.679 |
 | 6 | [Voxtral TTS 3 (Preview)](https://docs.mistral.ai/models/voxtral-mini-tts-3-0) | 38 | 29.86 | 22.16 | 45.07 | 0.651 |
 | 7 | [Fish S2 Pro](https://huggingface.co/fishaudio/s2-pro) | 76 | 32.58 | 25.21 | 47.12 | 0.685 |
 | 8 | [Cartesia Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest) | 43 | 32.76 | 27.68 | 42.78 | 0.712 |
-| 9 | [Fish S2.1 Pro](https://fish.audio/blog/s2-1-pro-free-api/) | 76 | 33.83 | 26.08 | 49.13 | 0.673 |
+| 9 | [Fish S2.1 Pro](https://docs.fish.audio/developer-guide/models-pricing/models-overview) | 76 | 33.83 | 26.08 | 49.13 | 0.673 |
 | 10 | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 10 | 45.16 | 37.56 | 60.16 | 0.700 |
 <!-- leaderboard:end -->
 
