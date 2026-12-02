@@ -5,8 +5,7 @@
 </p>
 
 <p align="center">
-  <!-- TODO: point to the blog post once it is published -->
-  <a href="https://www.boson.ai/blog"><img src="https://img.shields.io/badge/Boson%20AI-Blog%20Post-2e8b3e" alt="Blog post"></a>
+  <a href="https://www.boson.ai/blog/higgs-multilingual"><img src="https://img.shields.io/badge/Boson%20AI-Blog%20Post-2e8b3e" alt="Blog post"></a>
   <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e?logo=huggingface&logoColor=ffd21e" alt="Dataset on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache--2.0-blue" alt="Code license: Apache-2.0"></a>
   <a href="https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval"><img src="https://img.shields.io/badge/Data-CC--BY--SA--4.0-lightgrey" alt="Data license: CC-BY-SA-4.0"></a>
