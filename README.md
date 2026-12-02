@@ -165,3 +165,19 @@ AGENTS.md            # the evaluation workflow, written for coding agents
 The code in this repository is released under [Apache-2.0](LICENSE). The
 dataset is released separately under CC-BY-SA-4.0 (see the
 [dataset card](https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval)).
+
+## Citation
+
+If you use Higgs-Multilingual in your work, please cite:
+
+```bibtex
+@misc{higgs_multilingual_2026,
+  title     = {{Higgs-Multilingual}: An Open Benchmark for Zero-Shot Voice Cloning in 110 Languages},
+  author    = {Mackey, Jonah and Bai, Ke and Manku, Ruskin Raj and Zhao, Xiling and Zhou, Huapeng and
+               Yu, Peter and Aubry, Murdock and Meng, Silin and Li, Mu and Smola, Alex},
+  year      = {2026},
+  publisher = {Boson AI},
+  url       = {https://github.com/boson-ai/Higgs-Multilingual-Eval},
+  note      = {Dataset: https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval},
+}
+```
