@@ -26,6 +26,7 @@ MODELS = {
     "fish_s2_pro": ("Fish S2 Pro", "https://huggingface.co/fishaudio/s2-pro"),
     "sonic_3_6": ("Cartesia Sonic 3.6", "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest"),
     "fish_s2_1_pro": ("Fish S2.1 Pro", "https://docs.fish.audio/developer-guide/models-pricing/models-overview"),
+    "voxcpm2": ("VoxCPM2", "https://huggingface.co/openbmb/VoxCPM2"),
     "qwen3_tts_1_7b": ("Qwen3-TTS 1.7B", "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"),
 }
 

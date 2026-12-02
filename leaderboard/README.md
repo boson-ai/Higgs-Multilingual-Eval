@@ -39,4 +39,5 @@ Main columns: `wer_c100` is the headline WER/CER (each sample capped at 100%),
 | `fish_s2_pro` | Fish S2 Pro | Fish Audio API `s2-pro` | 2026-11-18 | API default sampling (temperature 0.7, top-p 0.7, repetition penalty 1.2); language sent |
 | `sonic_3_6` | Cartesia Sonic 3.6 | Cartesia API `sonic-3.6-2026-08-27` | 2026-11-18 | The API takes no reference transcript; locale sent where Cartesia supports the language, otherwise the voice is cloned as English |
 | `fish_s2_1_pro` | Fish S2.1 Pro | Fish Audio API `s2.1-pro` | 2026-11-18 | Same as Fish S2 Pro |
+| `voxcpm2` | VoxCPM2 | [`openbmb/VoxCPM2`](https://huggingface.co/openbmb/VoxCPM2) @ `32279ef`, `voxcpm` 2.0.3 | 2026-12-02 | Developer's defaults (guidance 2.0, 10 steps) with `trim_silence_vad: true`; the model takes no language hint |
 | `qwen3_tts_1_7b` | Qwen3-TTS 1.7B | [`Qwen/Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) @ `fd4b254`, `qwen-tts` 0.1.1 | 2026-11-18 | Checkpoint sampling (temperature 0.9, top-p 1.0, top-k 50, repetition penalty 1.05); language hint for its 10 languages, `auto` otherwise |

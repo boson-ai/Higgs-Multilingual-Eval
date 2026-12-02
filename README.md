@@ -43,7 +43,8 @@ Generated audio is scored on two axes:
 | 7 | [Fish S2 Pro](https://huggingface.co/fishaudio/s2-pro) | 76 | 32.58 | 25.21 | 47.12 | 0.685 |
 | 8 | [Cartesia Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest) | 43 | 32.76 | 27.68 | 42.78 | 0.712 |
 | 9 | [Fish S2.1 Pro](https://docs.fish.audio/developer-guide/models-pricing/models-overview) | 76 | 33.83 | 26.08 | 49.13 | 0.673 |
-| 10 | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 10 | 45.16 | 37.56 | 60.16 | 0.700 |
+| 10 | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | 30 | 36.90 | 30.17 | 50.17 | 0.761 |
+| 11 | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 10 | 45.16 | 37.56 | 60.16 | 0.700 |
 <!-- leaderboard:end -->
 
 WER/CER in %; tiers are explained under [Methodology](#methodology), SIM is speaker
