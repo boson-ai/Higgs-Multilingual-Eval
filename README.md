@@ -37,14 +37,15 @@ Generated audio is scored on two axes:
 | 1 | [Higgs TTS 3.1](https://docs.boson.ai/models/higgs-tts/overview) | 110 | **7.94** | **3.93** | **15.86** | 0.732 |
 | 2 | [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | 109 | 9.27 | 4.44 | 18.79 | **0.767** |
 | 3 | [Higgs TTS 3](https://docs.boson.ai/models/higgs-tts/overview) | 110 | 10.51 | 5.42 | 20.55 | 0.722 |
-| 4 | [Inworld TTS-2](https://docs.inworld.ai/tts/tts-models) | 87 | 19.09 | 11.84 | 33.40 | 0.598 |
-| 5 | [Fish Drama 3](https://huggingface.co/fishaudio/drama-3) | 76 | 20.36 | 14.07 | 32.78 | 0.679 |
-| 6 | [Voxtral TTS 3 (Preview)](https://docs.mistral.ai/models/voxtral-mini-tts-3-0) | 38 | 29.86 | 22.16 | 45.07 | 0.651 |
-| 7 | [Fish S2 Pro](https://huggingface.co/fishaudio/s2-pro) | 76 | 32.58 | 25.21 | 47.12 | 0.685 |
-| 8 | [Cartesia Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest) | 43 | 32.76 | 27.68 | 42.78 | 0.712 |
-| 9 | [Fish S2.1 Pro](https://docs.fish.audio/developer-guide/models-pricing/models-overview) | 76 | 33.83 | 26.08 | 49.13 | 0.673 |
-| 10 | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | 30 | 36.90 | 30.17 | 50.17 | 0.761 |
-| 11 | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 10 | 45.16 | 37.56 | 60.16 | 0.700 |
+| 4 | [Fish S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) | 68 | 16.15 | 11.28 | 25.73 | 0.674 |
+| 5 | [Inworld TTS-2](https://docs.inworld.ai/tts/tts-models) | 87 | 19.09 | 11.84 | 33.40 | 0.598 |
+| 6 | [Fish Drama 3](https://huggingface.co/fishaudio/drama-3) | 76 | 20.36 | 14.07 | 32.78 | 0.679 |
+| 7 | [Voxtral TTS 3 (Preview)](https://docs.mistral.ai/models/voxtral-mini-tts-3-0) | 38 | 29.86 | 22.16 | 45.07 | 0.651 |
+| 8 | [Fish S2 Pro](https://huggingface.co/fishaudio/s2-pro) | 76 | 32.58 | 25.21 | 47.12 | 0.685 |
+| 9 | [Cartesia Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest) | 43 | 32.76 | 27.68 | 42.78 | 0.712 |
+| 10 | [Fish S2.1 Pro](https://docs.fish.audio/developer-guide/models-pricing/models-overview) | 76 | 33.83 | 26.08 | 49.13 | 0.673 |
+| 11 | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) | 30 | 36.90 | 30.17 | 50.17 | 0.761 |
+| 12 | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 10 | 45.16 | 37.56 | 60.16 | 0.700 |
 <!-- leaderboard:end -->
 
 WER/CER in %; tiers are explained under [Methodology](#methodology), SIM is speaker

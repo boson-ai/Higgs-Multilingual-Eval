@@ -34,6 +34,7 @@ Main columns: `wer_c100` is the headline WER/CER (each sample capped at 100%),
 | `higgs_tts_3` | Higgs TTS 3 | Boson API `higgs-tts-3` | 2026-11-18 | Same as Higgs TTS 3.1 |
 | `omnivoice` | OmniVoice | [`k2-fsa/OmniVoice`](https://huggingface.co/k2-fsa/OmniVoice) @ `999c332`, `omnivoice` 0.2.1 | 2026-11-20 | Developer's eval settings (32 steps, guidance 2.0) with `preprocess_prompt: true`; language hint |
 | `inworld_tts_2` | Inworld TTS-2 | Inworld API `inworld-tts-2` | 2026-11-18/19 | No sampling controls; language hint where Inworld lists the language |
+| `fish_s3_pro` | Fish S3 Pro | Fish Audio API `s3-pro` | 2026-12-02 | Sampling fixed by the API (values sent have no effect); language sent (it steers only Fish's text normalization) |
 | `fish_drama_3` | Fish Drama 3 | Fish Audio API `drama-3` | 2026-11-18 | Model-card sampling (temperature 1.0, top-p 0.9, repetition penalty 1.2); language sent |
 | `voxtral_tts_3` | Voxtral TTS 3 (Preview) | Mistral API `voxtral-mini-tts-3-0` | 2026-11-18 | No sampling controls; the API takes only the reference audio (no transcript or language). Requests refused by Mistral's moderation (2.0%) count as 100% error |
 | `fish_s2_pro` | Fish S2 Pro | Fish Audio API `s2-pro` | 2026-11-18 | API default sampling (temperature 0.7, top-p 0.7, repetition penalty 1.2); language sent |
