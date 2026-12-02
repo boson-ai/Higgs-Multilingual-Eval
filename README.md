@@ -27,6 +27,28 @@ Generated audio is scored on two axes:
   speaker-verification embeddings
   ([UniSpeech](https://github.com/microsoft/UniSpeech/tree/main/downstreams/speaker_verification)).
 
+## Leaderboard
+
+<!-- leaderboard:start -->
+| # | Model | Langs supported | WER/CER ↓ All | Tier 1 ↓ | Tier 2 ↓ | SIM ↑ |
+|---|---|---|---|---|---|---|
+| 1 | [Higgs TTS 3.1](https://docs.boson.ai/models/higgs-tts/overview) | 110 | **7.94** | **3.93** | **15.86** | 0.732 |
+| 2 | [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | 109 | 9.62 | 4.88 | 18.96 | **0.776** |
+| 3 | [Higgs TTS 3](https://docs.boson.ai/models/higgs-tts/overview) | 110 | 10.51 | 5.42 | 20.55 | 0.722 |
+| 4 | [Inworld TTS-2](https://docs.inworld.ai/tts/tts-models) | 87 | 19.09 | 11.84 | 33.40 | 0.598 |
+| 5 | [Fish Drama 3](https://fish.audio/blog/fish-audio-drama-3/) | 76 | 20.36 | 14.07 | 32.78 | 0.679 |
+| 6 | [Voxtral TTS 3 (Preview)](https://docs.mistral.ai/models/voxtral-mini-tts-3-0) | 38 | 29.86 | 22.16 | 45.07 | 0.651 |
+| 7 | [Fish S2 Pro](https://huggingface.co/fishaudio/s2-pro) | 76 | 32.58 | 25.21 | 47.12 | 0.685 |
+| 8 | [Cartesia Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest) | 43 | 32.76 | 27.68 | 42.78 | 0.712 |
+| 9 | [Fish S2.1 Pro](https://fish.audio/blog/s2-1-pro-free-api/) | 76 | 33.83 | 26.08 | 49.13 | 0.673 |
+| 10 | [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 10 | 45.16 | 37.56 | 60.16 | 0.700 |
+<!-- leaderboard:end -->
+
+WER/CER in %; tiers are explained under [Methodology](#methodology), SIM is speaker
+similarity (0–1). Every model is scored on all 110 languages, including ones its
+developer doesn't list as supported. Run settings and per-language results are in
+[`leaderboard/`](leaderboard/).
+
 ## Quickstart
 
 Requires Python 3.10 or 3.11 and a CUDA GPU. See [AGENTS.md](AGENTS.md) for the
@@ -108,8 +130,6 @@ results are reported overall and per tier. The per-language reference-audio
 WER/CER ships with the repo (`utils/reference_scores.json`) and is reported
 alongside the TTS scores in `results/` (`ref_wer`/`ref_cer` columns).
 
-<!-- TODO: reference scores table (Higgs vs. baselines) once available. -->
-
 ## Repository layout
 
 ```
@@ -120,6 +140,7 @@ utils/wer.py         # WER/CER metrics + text normalization
 utils/omni_asr.py    # Omnilingual ASR wrapper
 utils/speaker_sim.py # WavLM speaker-similarity model
 utils/omnilingual/   # per-language normalization config
+leaderboard/         # per-language results of the leaderboard models + make_table.py
 AGENTS.md            # the evaluation workflow, written for coding agents
 ```
 
