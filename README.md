@@ -171,7 +171,7 @@ dataset is released separately under CC-BY-SA-4.0 (see the
 Jonah Mackey¹, Ke Bai¹, Ruskin Raj Manku¹, Xiling Zhao¹, Huapeng Zhou¹, Hao Yu¹,
 David Ifeoluwa Adelani²³⁴, Murdock Aubry¹, Silin Meng¹, Mu Li¹, Alex Smola¹
 
-¹Boson AI · ²McGill University, Canada · ³Mila-Quebec AI Institute, Canada · ⁴Canada CIFAR AI Chair
+¹Boson AI · ²McGill University · ³Mila-Quebec AI Institute · ⁴Canada CIFAR AI Chair
 
 ## Citation
 
