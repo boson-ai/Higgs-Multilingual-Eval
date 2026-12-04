@@ -166,6 +166,13 @@ The code in this repository is released under [Apache-2.0](LICENSE). The
 dataset is released separately under CC-BY-SA-4.0 (see the
 [dataset card](https://huggingface.co/datasets/bosonai/Higgs-Multilingual-Eval)).
 
+## Authors
+
+Jonah Mackey¹, Ke Bai¹, Ruskin Raj Manku¹, Xiling Zhao¹, Huapeng Zhou¹, Hao Yu¹,
+David Ifeoluwa Adelani²³⁴, Murdock Aubry¹, Silin Meng¹, Mu Li¹, Alex Smola¹
+
+¹Boson AI · ²McGill University, Canada · ³Mila-Quebec AI Institute, Canada · ⁴Canada CIFAR AI Chair
+
 ## Citation
 
 If you use Higgs-Multilingual in your work, please cite:
@@ -174,7 +181,8 @@ If you use Higgs-Multilingual in your work, please cite:
 @misc{higgs_multilingual_2026,
   title     = {{Higgs-Multilingual}: An Open Benchmark for Zero-Shot Voice Cloning in 110 Languages},
   author    = {Mackey, Jonah and Bai, Ke and Manku, Ruskin Raj and Zhao, Xiling and Zhou, Huapeng and
-               Yu, Hao and Aubry, Murdock and Meng, Silin and Li, Mu and Smola, Alex},
+               Yu, Hao and Adelani, David Ifeoluwa and Aubry, Murdock and Meng, Silin and Li, Mu and
+               Smola, Alex},
   year      = {2026},
   publisher = {Boson AI},
   url       = {https://github.com/boson-ai/Higgs-Multilingual-Eval},
