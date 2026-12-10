@@ -53,6 +53,26 @@ similarity (0–1). Every model is scored on all 110 languages, including ones i
 developer doesn't list as supported. Run settings and per-language results are in
 [`leaderboard/`](leaderboard/).
 
+### Add your model
+
+We run every model ourselves before adding it to the leaderboard. To submit a
+zero-shot voice cloning model,
+[open an issue](https://github.com/boson-ai/Higgs-Multilingual-Eval/issues/new)
+with its name, supported languages, recommended settings, and the following:
+
+- **API models:** a link to the API docs and the model ID. Email an API key to
+  jonah@boson.ai, with enough credit and rate limit for 11,000 requests.
+  **Never post a key on GitHub.**
+- **Open-weight models:** links to the weights and code (with pinned commits),
+  setup instructions, and a script that writes audio to `outputs/<lang>/<id>.wav`
+  ([Quickstart](#quickstart), step 3). We run on NVIDIA A100 40 GB GPUs (up to 8
+  per node) with CUDA 12.x.
+
+Use the same settings for all 110 languages, apart from the language hint, and
+generate each sample once (no best-of-N). See
+[how the models were run](leaderboard/README.md#how-the-models-were-run) for the
+other rules. Including your own scores is welcome, as it helps us check our run.
+
 ## Quickstart
 
 Requires Python 3.10 or 3.11 and a CUDA GPU. See [AGENTS.md](AGENTS.md) for the
