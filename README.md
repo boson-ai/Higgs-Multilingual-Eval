@@ -56,10 +56,18 @@ developer doesn't list as supported. Run settings and per-language results are i
 
 ### Add your model
 
-We run every model ourselves before adding it to the leaderboard. To submit a
-zero-shot voice cloning model,
-[open an issue](https://github.com/boson-ai/Higgs-Multilingual-Eval/issues/new)
-with its name, supported languages, recommended settings, and the following:
+We run every model ourselves before adding it to the leaderboard. There are two
+ways to submit a zero-shot voice cloning model:
+
+- **Pull request (preferred):** if you have run the benchmark yourself, open a
+  pull request that adds your results (see below). Once our run reproduces your
+  scores, we merge it.
+- **Issue:** otherwise,
+  [open an issue](https://github.com/boson-ai/Higgs-Multilingual-Eval/issues/new),
+  and we add the model from our own run.
+
+Either way, give the model's name, supported languages, recommended settings,
+and the following:
 
 - **API models:** a link to the API docs and the model ID. Email an API key to
   jonah@boson.ai, with enough credit and rate limit for 11,000 requests.
@@ -68,6 +76,17 @@ with its name, supported languages, recommended settings, and the following:
   setup instructions, and a script that writes audio to `outputs/<lang>/<id>.wav`
   ([Quickstart](#quickstart), step 3). We run on NVIDIA A100 40 GB GPUs (up to 8
   per node) with CUDA 12.x.
+
+A results pull request contains:
+
+1. `leaderboard/<model>/per_language.csv` and `summary.json`, as `score.py`
+   writes them to `results/` for a full run (all 110 languages). Add a
+   `supported` column to the CSV: 1 if the language is on your published list,
+   else 0.
+2. Your model in `MODELS` in `leaderboard/make_table.py`.
+3. A row in the [Models table](leaderboard/README.md#models) with the pinned
+   versions and settings.
+4. The README table, rebuilt with `python leaderboard/make_table.py --write`.
 
 Use the same settings for all 110 languages, apart from the language hint, and
 generate each sample once (no best-of-N). See
