@@ -64,6 +64,12 @@ to run the benchmark; the rest is metadata.
 
 ## 3. Generate TTS audio (the `outputs/` contract)
 
+For [leaderboard runs](leaderboard/README.md#how-the-models-were-run), use the
+same recommended settings for all 110 languages, including unsupported ones.
+Pass the language hint where accepted and cap clips at 40 s. Generate each
+sample once (no best-of-N). Count model refusals and failures as 100% error
+without retrying or dropping them.
+
 For each row in `data/<lang>.jsonl`, use your TTS model to synthesize
 `text_to_synthesize` in the voice of `prompt_audio_path` (whose transcript is
 `prompt_text`), and write the result to:
@@ -83,8 +89,8 @@ Rules:
 - **Keep durations sane** — roughly 5–45 s, matching the length of the target
   speech. Near-empty clips (< 0.05 s) and clips that run on for minutes are
   generation failures: they can crash the speaker-similarity model, and the
-  transcriber only reads the first 39.5 s. Regenerate such samples rather than
-  scoring them.
+  transcriber only reads the first 39.5 s. Only regenerate such samples for
+  runs outside the leaderboard.
 
 ## 4. Download the speaker-similarity weights
 
@@ -129,6 +135,27 @@ Outputs, written to `results/`:
 - `transcripts/<lang>.jsonl` — ASR cache; reused on re-runs, `--overwrite`
   forces re-transcription. Delete or re-run with `--overwrite` if you regenerate
   audio for a language you already scored.
+
+## 6. Submit a model to the leaderboard
+
+Follow [Add your model](README.md#add-your-model) for the model details and
+reproduction instructions to include. Never post API keys on GitHub.
+Maintainers run every model themselves and merge results only after reproducing
+the scores.
+
+If you haven't run the full benchmark, use the issue route. With a full run,
+prepare a results pull request (preferred) using this checklist.
+
+1. Verify that `results/per_language.csv` covers all 110 languages with 100
+   samples each and that `results/summary.json` includes speaker similarity.
+2. Copy only `per_language.csv` and `summary.json` from `results/` into
+   `leaderboard/<model>/`. Add a `supported` column to the copied CSV. Use `1`
+   for languages on the developer's published list and `0` for all others.
+3. Register the folder, display name and model card or API docs URL in
+   `MODELS` in `leaderboard/make_table.py`. Add the pinned versions, run date
+   and settings to the [Models table](leaderboard/README.md#models).
+4. Run `python leaderboard/make_table.py --write` and check the generated
+   row in `README.md` against the scores and supported-language count.
 
 ## Rules for agents
 
