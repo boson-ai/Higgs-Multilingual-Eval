@@ -22,6 +22,7 @@ MODELS = {
     "omnivoice": ("OmniVoice", "https://huggingface.co/k2-fsa/OmniVoice"),
     "inworld_tts_2": ("Inworld TTS-2", "https://docs.inworld.ai/tts/tts-models"),
     "fish_s3_pro": ("Fish S3 Pro", "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro"),
+    "voxtream3": ("VoXtream3", "https://huggingface.co/herimor/voxtream3"),
     "fish_drama_3": ("Fish Drama 3", "https://huggingface.co/fishaudio/drama-3"),
     "zonos3_mini": ("ZONOS3-Mini", "https://huggingface.co/Zyphra/ZONOS3-Mini"),
     "voxtral_tts_3": ("Voxtral TTS 3 (Preview)", "https://docs.mistral.ai/models/voxtral-mini-tts-3-0"),
